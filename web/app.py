@@ -172,12 +172,26 @@ def menu(request: Request, usuario: str = Depends(auth.usuario_atual)):
 # ------------------------------------------------------------------ VIDA
 @app.get("/vida", response_class=HTMLResponse)
 def pagina_vida(request: Request, usuario: str = Depends(auth.usuario_atual)):
+    from modulos import atualiza_subporto
+    # Atualização do SUBPORTO das apólices na entrada (03/12/2026), igual ao
+    # desktop: falha avisa na página e a tela segue.
+    aviso_subporto, erro_subporto = None, None
+    try:
+        resultado = atualiza_subporto.atualizar()
+        if atualiza_subporto.houve_pulados(resultado):
+            erro_subporto = atualiza_subporto.resumo(resultado)
+        else:
+            aviso_subporto = atualiza_subporto.resumo(resultado)
+    except Exception as e:  # noqa: BLE001 - não pode derrubar a tela
+        log.exception("falha ao atualizar SUBPORTO na entrada de /vida")
+        erro_subporto = f"SUBPORTO das apólices NÃO foi atualizado na entrada ({type(e).__name__}: {e})."
     conn = db.conectar()
     try:
         subgrupos = gerador_vida.listar_subgrupos(conn)
     finally:
         conn.close()
-    return _pagina("vida.html", request, usuario, subgrupos=subgrupos, data=_data_padrao())
+    return _pagina("vida.html", request, usuario, subgrupos=subgrupos, data=_data_padrao(),
+                   aviso_subporto=aviso_subporto, erro_subporto=erro_subporto)
 
 
 @app.post("/vida/verificar", response_class=HTMLResponse)

@@ -2,6 +2,8 @@
 {% block conteudo %}
 <div class="cartao">
   <h2>SUBGRUPOS DE VIDA</h2>
+  {% if aviso_subporto %}<p class="aviso" style="color:#555">{{ aviso_subporto }}</p>{% endif %}
+  {% if erro_subporto %}<p class="erro">{{ erro_subporto }} A tela segue, mas apólices sem subgrupo podem ficar fora da relação — veja as inconsistências antes de gerar.</p>{% endif %}
   <form method="post" action="/vida/verificar">
     <label for="data">Data de vigência</label>
     <input type="date" id="data" name="data" value="{{ data }}" required>
