@@ -68,6 +68,12 @@ class JanelaSubgruposVida(ctk.CTkToplevel):
         self.scroll_frame.pack(pady=10)
 
         self.checkboxes = []
+        # Atualização do SUBPORTO das apólices na entrada (03/12/2026): roda o
+        # script queries/atualiza_subporto.sql antes de listar os subgrupos.
+        self.lbl_subporto = ctk.CTkLabel(self, text="", font=("Arial", 11), text_color="gray",
+                                         wraplength=400, justify="left")
+        self.lbl_subporto.pack(pady=(0, 4))
+        self._atualizar_subporto_na_entrada()
         self.carregar_subgrupos()
 
         # --- BOTÕES ---
@@ -112,6 +118,27 @@ class JanelaSubgruposVida(ctk.CTkToplevel):
             self.after_cancel(self._id_after_robo)
             self._id_after_robo = None
         self.destroy()
+
+    def _atualizar_subporto_na_entrada(self):
+        """Roda queries/atualiza_subporto.sql (UPDATEs de SUBPORTO em APOLICES)
+        toda vez que a tela abre. Falha não impede o uso da tela: avisa e segue
+        (a relação pode sair com apólices sem subgrupo — a checagem de
+        inconsistências antes da geração manual mostra quais)."""
+        from modulos import atualiza_subporto
+        try:
+            resultado = atualiza_subporto.atualizar()
+            cor = "#B00020" if atualiza_subporto.houve_pulados(resultado) else "gray"
+            self.lbl_subporto.configure(text=atualiza_subporto.resumo(resultado), text_color=cor)
+            if atualiza_subporto.houve_pulados(resultado):
+                messagebox.showwarning("Atualização de SUBPORTO", atualiza_subporto.resumo(resultado))
+        except Exception as e:
+            self.lbl_subporto.configure(
+                text=f"[AVISO] SUBPORTO das apólices NÃO foi atualizado: {e}", text_color="#B00020")
+            messagebox.showwarning(
+                "Atualização de SUBPORTO",
+                "Não foi possível rodar o script de atualização do SUBPORTO das apólices "
+                f"(queries/atualiza_subporto.sql):\n\n{e}\n\nA tela abre mesmo assim, mas "
+                "apólices sem subgrupo podem ficar fora da relação. Veja 'Ver Inconsistências'.")
 
     def carregar_subgrupos(self):
         try:

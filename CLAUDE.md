@@ -73,6 +73,13 @@ atualizada a cada mudança: ela é o material dos futuros programadores.
   aviso). Procedure corrigida no banco em 03/11/2026 (COBERTURA e BAIRRO
   varchar 30→50); `queries/alter_gera_rel_pla_sistema99.sql` guarda a
   versão aplicada e nunca é executado pelo sistema.
+- **ATUALIZAÇÃO DE SUBPORTO NA ENTRADA** (03/12/2026): ao abrir SUBGRUPOS
+  DE VIDA (desktop e web), `modulos/atualiza_subporto.py` roda o script
+  `queries/atualiza_subporto.sql` (UPDATEs de APOLICES.SUBPORTO por
+  apólice/administradora, antes rodado à mão) numa transação única. Só
+  aceita `UPDATE APOLICES`; comentários são descartados; a ordem do arquivo
+  vale (o último UPDATE ganha). Falha avisa e a tela abre mesmo assim. Para
+  mudar as regras, trocar o conteúdo do .sql (mesmo nome).
 - **CHECAGEM DE INCONSISTÊNCIAS** (03/11/2026): antes da geração manual de
   Vida, apólices do subgrupo sem SUBPORTO na vigência são listadas e o
   usuário decide continuar ou não. O robô agendado NÃO faz a checagem.

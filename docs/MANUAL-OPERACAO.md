@@ -62,6 +62,18 @@ subgrupos cadastrados na Porto, ex.: VIDA RJ, VIDA SP, CIPA, PSPS). Para cada
 fatura ativa na vigência o banco monta o relatório (procedure
 `GERA_REL_PLA_SISTEMA`) e o sistema junta tudo em um Excel.
 
+### 2.1a O que acontece ao abrir a tela
+
+Ao abrir SUBGRUPOS DE VIDA o sistema roda sozinho o script de atualização
+do subgrupo Porto das apólices (o `update_geral` que antes era rodado à
+mão). Uma linha cinza abaixo da lista mostra "SUBPORTO das apólices
+atualizado na entrada: N comandos, M apólice(s) alterada(s)". Se der erro,
+aparece um aviso vermelho e uma janela explicando; a tela abre mesmo assim,
+mas apólices sem subgrupo podem ficar fora da relação — use **Ver
+Inconsistências** antes de gerar. Quando a Porto criar um subgrupo novo ou
+mudar uma regra, avise o programador para atualizar o arquivo
+`queries/atualiza_subporto.sql`.
+
 ### 2.2 Campos e botões da tela
 
 - **Data de Vigência:** calendário (abre no dia 01 do mês anterior).

@@ -305,6 +305,47 @@ subgrupo preenchido** (`apo.subporto` nulo ou vazio), ignorando apólices
 - As queries usam f-string (interpolação direta). Funciona, mas ao evoluir
   o módulo prefira parâmetros `?` como já é feito no SELECT de subgrupo.
 
+### Atualização do SUBPORTO na entrada (`modulos/atualiza_subporto.py`, 03/12/2026)
+
+O subgrupo Porto de cada apólice fica em `APOLICES.SUBPORTO`, e as regras
+que amarram apólice/administradora/seq ao subgrupo eram um script de
+UPDATEs rodado à mão antes da geração. Para diminuir o risco de alguma
+administradora ficar fora da relação, o script passou a rodar **toda vez
+que a opção SUBGRUPOS DE VIDA é aberta** (desktop: no `__init__` da
+janela, antes de listar os subgrupos; web: na rota `GET /vida`).
+
+- Arquivo: `queries/atualiza_subporto.sql` (Windows-1252; veio como
+  `update_geral_031226.sql`). Para atualizar as regras, troque o conteúdo
+  mantendo o nome.
+- `carregar_comandos()` descarta comentários `/* */` e `--` (têm acentos, e
+  a conexão de Vida é ASCII), separa por `;` **ou** por um novo `UPDATE` no
+  começo da linha (o arquivo original tem comandos sem `;`), e **recusa o
+  arquivo inteiro** se houver qualquer comando que não comece com
+  `UPDATE APOLICES` (nada é executado).
+- `executar()` roda tudo numa transação só e faz `commit`; erro inesperado
+  faz `rollback` e a exceção sobe. Devolve (comandos, linhas afetadas,
+  comandos pulados).
+- **Concorrência** (visto no primeiro uso real): o Delphi mantém a
+  transação aberta enquanto alguém edita uma apólice, e o UPDATE daquela
+  linha devolve `-913 update conflicts with concurrent update`. Com o fdb a
+  transação é aberta em **NO WAIT** (`_abrir_transacao_sem_espera`) para a
+  tela não ficar presa esperando o outro usuário; o comando em conflito é
+  repetido 3 vezes com 2 s de pausa (`TENTATIVAS_CONFLITO`,
+  `PAUSA_CONFLITO_S`) e, persistindo, é **pulado** e listado — os demais
+  são gravados. A tela mostra em vermelho (e numa janela de aviso) quantos
+  pularam e o primeiro deles; basta fechar e abrir a tela de novo mais tarde.
+- A **ordem do arquivo é respeitada**: quando duas regras atingem a mesma
+  apólice, vale a última (ex.: administradora 0000005287 na 4803 recebe
+  1487115 no bloco Guarujá e depois 1455627 no bloco São Paulo — fica
+  1455627, como no uso manual).
+- Falha (banco fora, arquivo inválido) **não impede** abrir a tela: aparece
+  um aviso e a relação pode sair com apólices sem subgrupo — a checagem de
+  inconsistências antes da geração manual mostra quais.
+- O robô agendado não roda o script de novo: ele só funciona com a tela
+  aberta, e a tela já rodou na entrada.
+- Testes: `tests/test_atualiza_subporto.py` (parsing, recusa de comandos
+  estranhos, transação com cursor simulado, e validação do arquivo real).
+
 ## 5. Módulo PORTO ASSISTÊNCIA (`modulos/porto_assistencia.py`)
 
 Substitui o processo manual de montar a relação mensal e subi-la por SFTP.
