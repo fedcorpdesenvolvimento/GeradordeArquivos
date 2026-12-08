@@ -23,11 +23,12 @@ UPDATE APOLICES APO SET APO.subporto = '1641874' WHERE APO.apolice = '7502' ;
 UPDATE APOLICES APO SET APO.subporto = '1615222' WHERE APO.apolice = '4803' AND APO.administradora IN ('0000006521','0000005641','0000005840','0000007077');
 /* guaruja */  
 UPDATE APOLICES APO SET APO.subporto = '1487115' WHERE APO.apolice in('4803','6800') AND APO.administradora IN ('0000005670','0000004999','0000005556','0000006004','0000005521','0000006285','0000005520','0000006053','0000006015','0000005923','0000006459','0000006463','0000005980','0000006516','0000005256','0000006486','0000005287','0000006283','0000006940');
-update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000005287'; /* guaruja pietro*/
+update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000005287'; /* guaruja pietro 13 x*/
 update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000006747'; /* guaruja */
 update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000005464'; /* guaruja */
 update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000007055'; /* guaruja */
 update apolices ap set ap.subporto = '1487115' where ap.apolice = '4803' and ap.seq = 1 and ap.administradora = '0000006969'; /* guaruja */
+update apolices ap set ap.subporto = '1487115' where ap.apolice = '6800' and ap.seq = 1 and ap.administradora = '0000006969'; /* guaruja */
 
 /* BELO HORIZONTE */
 UPDATE APOLICES APO SET APO.subporto = '1615222' WHERE APO.apolice = '4803' AND APO.administradora IN ('0000006521','0000005641','0000005840');
@@ -187,11 +188,10 @@ UPDATE APOLICES APO SET APO.subporto = '1317377' WHERE APO.apolice = '6800' AND 
 
 UPDATE APOLICES APO SET APO.subporto = '1317377' WHERE APO.apolice = '4803' AND APO.administradora = '0000004272' ;
 UPDATE APOLICES APO SET APO.subporto = '1317377' WHERE APO.apolice = '4803' AND APO.administradora = '0000007021' ;
-UPDATE APOLICES APO SET APO.subporto = '1317377' WHERE APO.apolice = '4803' AND APO.administradora = '0000000756'
+UPDATE APOLICES APO SET APO.subporto = '1317377' WHERE APO.apolice = '4803' AND APO.administradora = '0000000756' ;
 
 /* sao paulo */
-UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice in ('4803','6800')
-AND APO.ADMINISTRADORA in ('0000002130','0000006834','0000006828','0000006801','0000006809','0000006102')
+UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice in ('4803','6800') AND APO.ADMINISTRADORA in ('0000002130','0000006834','0000006828','0000006801','0000006809','0000006102') ;
 
 /*SÃO PAULO*/
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' AND APO.ADMINISTRADORA ='0000000586';
@@ -238,7 +238,7 @@ UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '7501' AND 
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4805' AND APO.ADMINISTRADORA ='0000005129';
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' AND APO.ADMINISTRADORA ='0000005241';
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' AND APO.ADMINISTRADORA ='0000005277';
-UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' AND APO.ADMINISTRADORA ='0000005287';
+UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' and apo.seq <> 1 AND APO.ADMINISTRADORA ='0000005287'; /* prietro 12 x*/
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4803' AND APO.ADMINISTRADORA ='0000005430';
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '4805' AND APO.ADMINISTRADORA ='0000005534';
 UPDATE APOLICES APO SET APO.subporto = '1455627' WHERE APO.apolice = '7500' AND APO.ADMINISTRADORA ='0000005620';
