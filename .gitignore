@@ -12,3 +12,8 @@ saida/
 *.xlsx
 __pycache__/
 *.pyc
+
+# ferramentas do Claude Code (skills) e backups locais
+.agents/
+skills-lock.json
+*.bak
